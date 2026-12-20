@@ -1,0 +1,147 @@
+/* ---------- The Lab: pages, cards and sample details ---------- */
+
+.lab-title {
+  font-family: var(--font-brand);
+  font-size: clamp(3.2rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.lab-sample-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* 3D tilt (driven by SiteExperience for any [data-tilt] element) */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+    translateZ(0);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+[data-tilt][data-tilting="true"] {
+  transition:
+    transform 0.12s linear,
+    box-shadow 0.4s ease;
+}
+
+.lab-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+  box-shadow: 0 2.5rem 4rem -2rem rgb(11 16 32 / 35%);
+}
+
+.lab-card-glare {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 0%),
+    rgb(255 255 255 / 28%),
+    transparent 55%
+  );
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 0.3s ease;
+}
+
+.lab-card:hover .lab-card-glare {
+  opacity: 1;
+}
+
+/* floating 3D stack of screenshots on the Lab hero */
+.lab-stack {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.lab-stack-card {
+  --spread: calc(var(--i) - (var(--n) - 1) / 2);
+  aspect-ratio: 16 / 11;
+  transform: translate(-50%, -50%)
+    translate3d(calc(var(--spread) * 13%), calc(var(--spread) * -9%), calc(var(--spread) * -60px))
+    rotateY(-22deg) rotateX(10deg) rotateZ(calc(var(--spread) * 2deg));
+  animation: lab-float 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.3s);
+}
+
+@keyframes lab-float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* sample details */
+.home-range-primary::-webkit-slider-runnable-track {
+  background: var(--border);
+}
+
+.home-range-primary::-moz-range-track {
+  background: var(--border);
+}
+
+.home-range-primary::-webkit-slider-thumb {
+  background: var(--primary);
+  box-shadow: 0 0 0 6px rgb(37 99 255 / 18%);
+}
+
+.home-range-primary::-moz-range-thumb {
+  background: var(--primary);
+  box-shadow: 0 0 0 6px rgb(37 99 255 / 18%);
+}
+
+.home-range-primary:focus-visible {
+  outline-color: var(--primary);
+}
+
+.home-voice-ring {
+  animation: lab-voice 1.6s ease-out infinite;
+}
+
+@keyframes lab-voice {
+  0% {
+    box-shadow: 0 0 0 0 rgb(6 182 212 / 55%);
+  }
+  100% {
+    box-shadow: 0 0 0 26px rgb(6 182 212 / 0%);
+  }
+}
+
+.home-confetti {
+  animation: lab-confetti 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes lab-confetti {
+  from {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(34px);
+  }
+}
+
+html[data-motion="paused"] .lab-stack-card,
+html[data-motion="paused"] .home-voice-ring {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-stack-card,
+  .home-voice-ring,
+  .home-confetti {
+    animation: none;
+  }
+
+  [data-tilt] {
+    transform: none;
+  }
+}

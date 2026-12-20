@@ -1,0 +1,1192 @@
+/* Portfolio section styles (src/components/portfolio-sections). Brand palette only. */
+
+/* ---------- shared ---------- */
+.ps-kind {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+.ps-kind-case {
+  background: color-mix(in oklab, var(--primary) 16%, transparent);
+  color: #9db8ff;
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+.ps-kind-live {
+  background: rgb(6 182 212 / 14%);
+  color: #67e8f9;
+  border: 1px solid rgb(6 182 212 / 40%);
+}
+
+.ps-kind-proto {
+  background: rgb(245 158 11 / 14%);
+  color: #fbbf24;
+  border: 1px solid rgb(245 158 11 / 40%);
+}
+
+.ps-kind-demo {
+  background: rgb(248 250 255 / 10%);
+  color: #f8faff;
+  border: 1px solid rgb(248 250 255 / 30%);
+}
+
+/* On light cards the badge text needs the darker shades. */
+.bg-card .ps-kind-case,
+.bg-background .ps-kind-case {
+  color: var(--primary);
+}
+
+.bg-card .ps-kind-live,
+.bg-background .ps-kind-live {
+  color: #0e7490;
+}
+
+.bg-card .ps-kind-proto,
+.bg-background .ps-kind-proto {
+  color: #b45309;
+}
+
+.bg-card .ps-kind-demo,
+.bg-background .ps-kind-demo {
+  color: var(--ink);
+  border-color: rgb(11 16 32 / 25%);
+}
+
+/* Badges that sit on a screenshot get a solid backing so they read on any image. */
+.ps-kind.ps-kind-media {
+  border-color: rgb(248 250 255 / 22%);
+  background: rgb(11 16 32 / 88%);
+  color: #f8faff;
+}
+
+.ps-poster {
+  background:
+    radial-gradient(circle at 30% 20%, rgb(37 99 255 / 45%), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgb(6 182 212 / 30%), transparent 50%), #0b1020;
+  color: #f8faff;
+}
+
+.ps-poster-word {
+  padding: 1rem;
+  font-family: var(--font-brand);
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.ps-cursor-preview {
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ps-cursor-preview[data-visible="true"] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ---------- 1. circuit map ---------- */
+.ps-circuit-dots {
+  background-image: radial-gradient(rgb(248 250 255 / 9%) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at 40% 40%, black, transparent 80%);
+}
+
+.ps-board {
+  background: linear-gradient(180deg, rgb(255 255 255 / 3%), rgb(255 255 255 / 1%));
+}
+
+.ps-bus + .ps-bus {
+  border-top: 1px dashed rgb(248 250 255 / 10%);
+}
+
+.ps-trace {
+  padding-block: 0.25rem;
+}
+
+.ps-trace-line {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: -1.25rem;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(37 99 255 / 75%), rgb(37 99 255 / 15%));
+  border-radius: 2px;
+}
+
+.ps-trace-line::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #2563ff;
+  border-radius: 999px;
+  background: #0b1020;
+}
+
+.ps-pulse {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: -1.25rem;
+  width: 3.5rem;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #67e8f9, transparent);
+  filter: blur(1px);
+  animation: ps-pulse 3.6s linear infinite;
+  animation-delay: calc(var(--bus, 0) * -0.7s);
+}
+
+.ps-pulse-late {
+  animation-delay: calc(var(--bus, 0) * -0.7s - 1.8s);
+}
+
+@keyframes ps-pulse {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    translate: min(60rem, 100cqw) 0;
+    opacity: 0;
+  }
+}
+
+.ps-trace {
+  container-type: inline-size;
+}
+
+.ps-chip {
+  position: relative;
+  border: 1px solid rgb(248 250 255 / 14%);
+  background: #121a33;
+  color: rgb(248 250 255 / 78%);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.3s ease,
+    translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* IC pins above and below the chip */
+.ps-chip::before,
+.ps-chip::after {
+  content: "";
+  position: absolute;
+  right: 0.6rem;
+  left: 0.6rem;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, rgb(248 250 255 / 30%) 0 3px, transparent 3px 8px);
+  transition: background 0.25s ease;
+}
+
+.ps-chip::before {
+  top: -5px;
+}
+
+.ps-chip::after {
+  bottom: -5px;
+}
+
+.ps-chip-led {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgb(248 250 255 / 25%);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ps-chip:hover,
+.ps-chip[data-on="true"] {
+  border-color: #06b6d4;
+  color: #f8faff;
+  box-shadow:
+    0 0 0 1px rgb(6 182 212 / 35%),
+    0 0 1.5rem rgb(6 182 212 / 30%);
+  translate: 0 -2px;
+}
+
+.ps-chip:hover::before,
+.ps-chip:hover::after,
+.ps-chip[data-on="true"]::before,
+.ps-chip[data-on="true"]::after {
+  background: repeating-linear-gradient(90deg, #f59e0b 0 3px, transparent 3px 8px);
+}
+
+.ps-chip[data-on="true"] .ps-chip-led {
+  background: #67e8f9;
+  box-shadow: 0 0 0.6rem #06b6d4;
+}
+
+.ps-scope {
+  background: linear-gradient(180deg, rgb(37 99 255 / 10%), rgb(255 255 255 / 2%));
+}
+
+.ps-scope-led {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0.5rem #22c55e;
+  animation: ps-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes ps-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ps-scope-screen,
+.ps-scope-text {
+  animation: ps-power 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes ps-power {
+  from {
+    opacity: 0;
+    filter: brightness(2) blur(6px);
+    translate: 0 8px;
+  }
+}
+
+/* ---------- 2. case-file stack ---------- */
+.ps-case-card {
+  padding-top: 3.5rem;
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover, 0) * 0.06));
+  filter: brightness(calc(1 - var(--cover, 0) * 0.3));
+  box-shadow: 0 -1.5rem 3rem -2rem rgb(11 16 32 / 35%);
+  will-change: transform;
+}
+
+.ps-case-tab {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--primary);
+  padding: 0.45rem 0.9rem;
+  color: #fff;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .ps-case-card {
+    padding-top: 4rem;
+  }
+
+  .ps-case-tab {
+    left: 2.25rem;
+  }
+}
+
+/* ---------- 3. before / after ---------- */
+.ps-compare-tag {
+  position: absolute;
+  top: 1rem;
+  z-index: 2;
+  border-radius: 999px;
+  background: rgb(11 16 32 / 80%);
+  padding: 0.35rem 0.75rem;
+  color: #f8faff;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.ps-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 2px;
+  translate: -50% 0;
+  background: #f8faff;
+  box-shadow: 0 0 1rem rgb(0 0 0 / 35%);
+  pointer-events: none;
+}
+
+.ps-compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: #f8faff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 6px rgb(37 99 255 / 35%),
+    0 1rem 2rem rgb(0 0 0 / 35%);
+}
+
+.ps-compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ps-compare:has(.ps-compare-range:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* ---------- 4. spotlight ---------- */
+.ps-deal {
+  animation: ps-deal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes ps-deal {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+    rotate: -2deg;
+  }
+}
+
+/* ---------- 5. project sentence ---------- */
+.ps-sentence {
+  max-width: 68rem;
+  font-family: var(--font-brand);
+  font-size: clamp(1.9rem, 4vw, 3.5rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.ps-sentence-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-block: 0.05em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 0.04em 0.5em 0.04em 0.08em;
+  vertical-align: 0.06em;
+  color: var(--foreground);
+  line-height: 1.15;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.ps-sentence-thumb {
+  display: block;
+  width: 1.05em;
+  height: 1.05em;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.ps-sentence-thumb .ps-poster-word {
+  display: none;
+}
+
+.ps-sentence-name {
+  font-size: 0.82em;
+}
+
+.ps-sentence-chip:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ink-foreground);
+}
+
+/* ---------- 6. project index ---------- */
+.ps-index-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--primary) 6%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ps-index-row {
+  isolation: isolate;
+}
+
+.ps-index-row:hover::before {
+  transform: scaleX(1);
+}
+
+.ps-index-name {
+  transition:
+    translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.3s ease;
+}
+
+.ps-index-row:hover .ps-index-name {
+  translate: 0.5rem 0;
+  color: var(--primary);
+}
+
+/* ---------- motion off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ps-pulse,
+  .ps-scope-led,
+  .ps-scope-screen,
+  .ps-scope-text,
+  .ps-deal {
+    animation: none;
+  }
+
+  .ps-case-card {
+    transform: none;
+    filter: none;
+  }
+}
+
+html[data-motion="paused"] .ps-pulse,
+html[data-motion="paused"] .ps-scope-led,
+html[data-motion="paused"] .ps-deal {
+  animation: none;
+}
+
+/* Video work cards (Spotlight) */
+.ps-media-fade {
+  background: linear-gradient(to top, rgb(11 16 32 / 45%), transparent);
+}
+
+/* The title link covers the whole card; the focus ring follows the card's outline. */
+.ps-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.ps-card-link:focus-visible {
+  outline: none;
+}
+
+.ps-card-link:focus-visible::after {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: 1.5rem;
+}
+
+.ps-player[data-state="open"] {
+  animation: ps-player-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ps-player-in {
+  from {
+    opacity: 0;
+    /* Tailwind's centring uses the separate translate property, so this only adds the lift. */
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-player[data-state="open"] {
+    animation: none;
+  }
+}
+
+html[data-motion="paused"] .ps-player[data-state="open"] {
+  animation: none;
+}
+
+/* GSAP screen rise: the wrapper GSAP scales, so the video keeps its own hover zoom. */
+.ps-media-zoom {
+  will-change: transform;
+}
+
+/* ---------- index float ---------- */
+.ps-float-split {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.1em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 88%;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, 6.2vw, 5.4rem);
+}
+
+@media (min-width: 768px) {
+  .ps-float-split {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.ps-float-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding-block: 0.15rem;
+  color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  transition: color 0.35s ease;
+}
+
+.ps-float-row[data-active="true"] {
+  color: var(--foreground);
+}
+
+.ps-float-row:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+.ps-float-arrow,
+.ps-float-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 90%;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  font-size: clamp(1.7rem, 3.7vw, 3.3rem);
+}
+
+.ps-float-arrow {
+  display: inline-block;
+  overflow: hidden;
+  width: 0;
+  opacity: 0;
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.ps-float-row[data-active="true"] .ps-float-arrow {
+  width: 1.05em;
+  opacity: 1;
+}
+
+.ps-float-meta {
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.6rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--primary);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .ps-float-meta {
+    display: inline-flex;
+  }
+}
+
+.ps-float-row[data-active="true"] .ps-float-meta {
+  opacity: 1;
+  transform: none;
+}
+
+.ps-float-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -14px rgb(11 16 32 / 35%);
+}
+
+.ps-float-chip.font-mono {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.ps-float-frame {
+  animation: ps-float-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ps-float-pin {
+  animation: ps-pin-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--pin-delay, 0ms);
+}
+
+.ps-float-summary {
+  animation: ps-fade-in 0.6s ease 0.15s both;
+}
+
+@keyframes ps-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.95) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ps-pin-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ps-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- perspective wall ---------- */
+.ps-wall-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+.ps-wall-plane {
+  --wall-rx: 24;
+  --wall-rz: -12;
+  --wall-scale: 1.05;
+  flex: none;
+  display: flex;
+  gap: 1rem;
+  height: 175vh;
+  transform: rotateX(calc(var(--wall-rx) * 1deg)) rotateZ(calc(var(--wall-rz) * 1deg))
+    scale(var(--wall-scale));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ps-wall-column {
+  width: clamp(10rem, 15vw, 15rem);
+  overflow: hidden;
+}
+
+.ps-wall-track {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  animation: ps-wall-drift var(--wall-speed, 80s) linear infinite;
+}
+
+.ps-wall-column[data-reverse="true"] .ps-wall-track {
+  animation-direction: reverse;
+}
+
+@keyframes ps-wall-drift {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.ps-wall-tile {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(248 250 255 / 10%);
+  background: #111827;
+}
+
+.ps-wall-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: saturate(0.85) brightness(0.78);
+  transition: filter 0.4s ease;
+}
+
+.ps-wall-tile figcaption {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #f8faff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ps-wall-tile:hover img {
+  filter: none;
+}
+
+.ps-wall-tile:hover figcaption {
+  opacity: 1;
+}
+
+.ps-wall-vignette {
+  background:
+    radial-gradient(
+      ellipse 60% 55% at 50% 52%,
+      rgb(11 16 32 / 92%) 0%,
+      rgb(11 16 32 / 70%) 40%,
+      rgb(11 16 32 / 15%) 78%
+    ),
+    linear-gradient(to bottom, #0b1020 0%, transparent 16%, transparent 84%, #0b1020 100%);
+}
+
+.ps-wall .container-x {
+  pointer-events: none;
+}
+
+.ps-wall .container-x a {
+  pointer-events: auto;
+}
+
+/* ---------- sticker grid ---------- */
+.ps-sticker-statement {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 90%;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  font-size: clamp(1.7rem, 4.2vw, 3.4rem);
+}
+
+.ps-sticker-tag,
+.ps-sticker-head-tag {
+  position: absolute;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 0.32rem 0.75rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+  color: #ffffff;
+  background: var(--primary);
+  box-shadow: 0 10px 22px -10px rgb(37 99 255 / 65%);
+  pointer-events: none;
+}
+
+.ps-sticker-tag {
+  left: 50%;
+  top: -0.7em;
+  translate: -50% 0;
+  rotate: var(--tilt, -6deg);
+  font-size: clamp(0.58rem, 0.95vw, 0.8rem);
+}
+
+.ps-sticker-head-tag {
+  font-size: 0.75rem;
+}
+
+.ps-sticker-tag[data-tone="ink"],
+.ps-sticker-head-tag[data-tone="ink"] {
+  background: var(--ink);
+  box-shadow: 0 10px 22px -10px rgb(11 16 32 / 60%);
+}
+
+.ps-sticker-tag[data-tone="cyan"],
+.ps-sticker-head-tag[data-tone="cyan"] {
+  background: var(--blue);
+  color: var(--ink);
+  box-shadow: 0 10px 22px -10px rgb(6 182 212 / 60%);
+}
+
+.ps-sticker-img {
+  object-position: top;
+}
+
+.ps-sticker-card a:hover .ps-sticker-img,
+.ps-sticker-card a:focus-visible .ps-sticker-img {
+  transform: scale(1.05);
+}
+
+.ps-sticker-card a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 6px;
+  border-radius: 1.4rem;
+}
+
+/* ---------- night wall ---------- */
+.ps-night-tile {
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 1024px) {
+  .ps-night-tile {
+    aspect-ratio: auto;
+  }
+}
+
+.ps-night-media {
+  object-position: top;
+  filter: brightness(0.36) saturate(0.5);
+  transition:
+    filter 0.6s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ps-night-tile[data-lit="true"] .ps-night-media {
+  filter: none;
+  transform: scale(1.02);
+}
+
+.ps-night-tile[data-lit="true"] {
+  box-shadow:
+    0 0 0 1px rgb(6 182 212 / 55%),
+    0 24px 60px -24px rgb(6 182 212 / 40%);
+}
+
+.ps-night-tile:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.ps-night-shade {
+  background: linear-gradient(to top, rgb(5 7 15 / 88%), transparent 55%);
+}
+
+.ps-night-name {
+  color: rgb(248 250 255 / 55%);
+  transition: color 0.4s ease;
+}
+
+.ps-night-tile[data-lit="true"] .ps-night-name {
+  color: #f8faff;
+}
+
+.ps-night-bar {
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity 0.35s ease,
+    translate 0.35s ease;
+}
+
+.ps-night-bar[data-shown="true"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.ps-night-bar:not([data-shown="true"]) * {
+  pointer-events: none !important;
+}
+
+.ps-sky {
+  min-height: 100svh;
+}
+
+.ps-sky-base {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 0%, #3b82f6 0%, transparent 60%),
+    linear-gradient(to bottom, #1d4ed8 0%, #2563ff 45%, #3b82f6 100%);
+}
+
+.ps-sky-backdrop {
+  opacity: 0;
+  filter: blur(46px) saturate(1.15) brightness(0.85);
+  transform: scale(1.25);
+  transition: opacity 0.9s ease;
+}
+
+.ps-sky-backdrop[data-on="true"] {
+  opacity: 0.85;
+}
+
+.ps-sky-tint {
+  background:
+    linear-gradient(to bottom, rgb(29 78 216 / 45%), rgb(11 16 32 / 35%)),
+    radial-gradient(ellipse at center, transparent 30%, rgb(11 16 32 / 35%) 100%);
+}
+
+/* Dot-matrix clouds: a fine grid of white dots, masked into soft cloud shapes. */
+.ps-sky-dots {
+  inset: -10% -20%;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 90%) 1.15px, transparent 1.75px);
+  background-size: 10px 10px;
+  opacity: 0.75;
+  animation: ps-sky-drift 80s linear infinite alternate;
+}
+
+.ps-sky-dots-a {
+  -webkit-mask-image:
+    radial-gradient(ellipse 15% 10% at 22% 18%, #000 0 35%, transparent 72%),
+    radial-gradient(ellipse 22% 15% at 84% 28%, #000 0 30%, transparent 74%),
+    radial-gradient(ellipse 11% 7% at 52% 9%, #000 0 30%, transparent 70%);
+  mask-image:
+    radial-gradient(ellipse 15% 10% at 22% 18%, #000 0 35%, transparent 72%),
+    radial-gradient(ellipse 22% 15% at 84% 28%, #000 0 30%, transparent 74%),
+    radial-gradient(ellipse 11% 7% at 52% 9%, #000 0 30%, transparent 70%);
+}
+
+.ps-sky-dots-b {
+  background-size: 14px 14px;
+  opacity: 0.45;
+  animation-duration: 110s;
+  -webkit-mask-image:
+    radial-gradient(ellipse 18% 9% at 70% 82%, #000 0 30%, transparent 72%),
+    radial-gradient(ellipse 12% 8% at 12% 64%, #000 0 30%, transparent 72%);
+  mask-image:
+    radial-gradient(ellipse 18% 9% at 70% 82%, #000 0 30%, transparent 72%),
+    radial-gradient(ellipse 12% 8% at 12% 64%, #000 0 30%, transparent 72%);
+}
+
+@keyframes ps-sky-drift {
+  to {
+    transform: translateX(8%);
+  }
+}
+
+.ps-sky-row {
+  color: rgb(255 255 255 / 72%);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.ps-sky-row:hover,
+.ps-sky-row[data-on="true"] {
+  color: #ffffff;
+  background: rgb(255 255 255 / 14%);
+}
+
+.ps-sky-row:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.ps-sky-frame {
+  animation: ps-float-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ps-sky-card {
+  animation: ps-fade-in 0.6s ease both;
+}
+
+/* ---------- colour chapters ---------- */
+.ps-chapters {
+  transition: background-color 0.9s ease;
+}
+
+.ps-chapter-name {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.15rem;
+}
+
+.ps-chapter-type {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: -0.01em;
+}
+
+.ps-chapter-tag {
+  border: 1px solid rgb(248 250 255 / 35%);
+  padding: 0.25rem 0.55rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  color: rgb(248 250 255 / 80%);
+}
+
+.ps-chapter-caption {
+  margin-top: 0.55rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  color: rgb(248 250 255 / 55%);
+}
+
+/* ---------- signal tv ---------- */
+.ps-tv {
+  padding: clamp(0.8rem, 2vw, 1.4rem);
+  border-radius: 2.2rem;
+  background: linear-gradient(150deg, #1b1f2b 0%, #0d0f16 70%);
+  box-shadow:
+    0 40px 90px -40px rgb(0 0 0 / 90%),
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    inset 0 -2px 0 rgb(0 0 0 / 60%);
+}
+
+.ps-tv-screen {
+  border-radius: 1.7rem / 2.1rem;
+  background: #000;
+}
+
+.ps-tv-screen[data-switching="true"] .ps-tv-picture {
+  animation: ps-tv-jolt 0.42s steps(6) both;
+}
+
+@keyframes ps-tv-jolt {
+  0% {
+    transform: none;
+    filter: brightness(1.6) contrast(1.4);
+  }
+  25% {
+    transform: translate(-7px, 2px) skewX(2deg);
+  }
+  50% {
+    transform: translate(6px, -3px) scaleY(0.96);
+  }
+  75% {
+    transform: translate(-3px, 1px) skewX(-2deg);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+.ps-tv-noise {
+  opacity: 0;
+  image-rendering: pixelated;
+  transition: opacity 0.1s linear;
+}
+
+.ps-tv-noise[data-on="true"] {
+  opacity: 0.92;
+}
+
+.ps-tv-scan {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0%) 0 2px, rgb(0 0 0 / 30%) 2px 3px);
+  pointer-events: none;
+}
+
+.ps-tv-glass {
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 90px 22px rgb(0 0 0 / 82%),
+    inset 3px 0 0 rgb(255 40 110 / 22%),
+    inset -3px 0 0 rgb(6 182 212 / 26%);
+  background: radial-gradient(ellipse 70% 45% at 30% 15%, rgb(255 255 255 / 9%), transparent 60%);
+}
+
+.ps-tv-osd {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.5rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+  font-weight: 700;
+  color: #67e8f9;
+  text-shadow: 0 0 10px rgb(6 182 212 / 80%);
+  letter-spacing: 0.06em;
+}
+
+.ps-tv-led {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: #334155;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ps-tv-led[data-on="true"] {
+  background: #06b6d4;
+  box-shadow: 0 0 12px rgb(6 182 212 / 80%);
+}
+
+.ps-tv-sticker {
+  position: absolute;
+  right: -0.6rem;
+  bottom: 2.2rem;
+  rotate: -8deg;
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.9rem;
+  background: #f59e0b;
+  color: #0b1020;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 30px -12px rgb(245 158 11 / 60%);
+}
+
+/* Reduced motion and the site's Motion off: no drift, no pop-ins. */
+@media (prefers-reduced-motion: reduce) {
+  .ps-float-frame,
+  .ps-float-pin,
+  .ps-float-summary,
+  .ps-wall-track,
+  .ps-sky-dots,
+  .ps-sky-frame,
+  .ps-sky-card,
+  .ps-tv-screen[data-switching="true"] .ps-tv-picture {
+    animation: none;
+  }
+
+  .ps-chapters,
+  .ps-sky-backdrop {
+    transition: none;
+  }
+}
+
+html[data-motion="paused"] .ps-float-frame,
+html[data-motion="paused"] .ps-float-pin,
+html[data-motion="paused"] .ps-float-summary {
+  animation: none;
+}
+
+html[data-motion="paused"] .ps-wall-track,
+html[data-motion="paused"] .ps-sky-dots {
+  animation-play-state: paused;
+}
+
+html[data-motion="paused"] .ps-sky-frame,
+html[data-motion="paused"] .ps-sky-card {
+  animation: none;
+}
