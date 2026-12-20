@@ -13,6 +13,7 @@ const nav = [
   { label: "Process", href: "/#process" },
   { label: "Studio", href: "/#about" },
   { label: "Contact", href: "/#contact" },
+  { label: "For AI agents", href: "/llms.txt" },
 ];
 
 export function Footer() {

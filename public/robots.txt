@@ -1,7 +1,31 @@
+# Winspire Labs welcomes search engines and AI assistants.
+# AI agents: start at https://winspirelabs.com/llms.txt
+# MCP server for agents: https://winspirelabs.com/mcp
+
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
+Allow: /
+
+# AI search and assistant crawlers (ChatGPT, Perplexity, Claude). They fetch pages to answer
+# and cite in AI search results, so they are named here to keep them allowed explicitly.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: Twitterbot

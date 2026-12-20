@@ -13,6 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as GalaxyRouteImport } from './routes/galaxy'
 import { Route as Googleaa03c1436bc6587aDothtmlRouteImport } from './routes/googleaa03c1436bc6587a[.]html'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as VibeCodeRescueRouteImport } from './routes/vibe-code-rescue'
@@ -59,6 +62,21 @@ const Googleaa03c1436bc6587aDothtmlRoute =
 const InsightsRoute = InsightsRouteImport.update({
   id: '/insights',
   path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -200,6 +218,9 @@ export interface FileRoutesByFullPath {
   '/galaxy': typeof GalaxyRoute
   '/googleaa03c1436bc6587a.html': typeof Googleaa03c1436bc6587aDothtmlRoute
   '/insights': typeof InsightsRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
   '/portfolio': typeof PortfolioRoute
   '/services': typeof ServicesRoute
   '/vibe-code-rescue': typeof VibeCodeRescueRoute
@@ -232,6 +253,9 @@ export interface FileRoutesByTo {
   '/galaxy': typeof GalaxyRoute
   '/googleaa03c1436bc6587a.html': typeof Googleaa03c1436bc6587aDothtmlRoute
   '/insights': typeof InsightsRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
   '/portfolio': typeof PortfolioRoute
   '/services': typeof ServicesRoute
   '/vibe-code-rescue': typeof VibeCodeRescueRoute
@@ -265,6 +289,9 @@ export interface FileRoutesById {
   '/galaxy': typeof GalaxyRoute
   '/googleaa03c1436bc6587a.html': typeof Googleaa03c1436bc6587aDothtmlRoute
   '/insights': typeof InsightsRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
   '/portfolio': typeof PortfolioRoute
   '/services': typeof ServicesRoute
   '/vibe-code-rescue': typeof VibeCodeRescueRoute
@@ -299,6 +326,9 @@ export interface FileRouteTypes {
     | '/galaxy'
     | '/googleaa03c1436bc6587a.html'
     | '/insights'
+    | '/llms-full.txt'
+    | '/llms.txt'
+    | '/mcp'
     | '/portfolio'
     | '/services'
     | '/vibe-code-rescue'
@@ -331,6 +361,9 @@ export interface FileRouteTypes {
     | '/galaxy'
     | '/googleaa03c1436bc6587a.html'
     | '/insights'
+    | '/llms-full.txt'
+    | '/llms.txt'
+    | '/mcp'
     | '/portfolio'
     | '/services'
     | '/vibe-code-rescue'
@@ -363,6 +396,9 @@ export interface FileRouteTypes {
     | '/galaxy'
     | '/googleaa03c1436bc6587a.html'
     | '/insights'
+    | '/llms-full.txt'
+    | '/llms.txt'
+    | '/mcp'
     | '/portfolio'
     | '/services'
     | '/vibe-code-rescue'
@@ -396,6 +432,9 @@ export interface RootRouteChildren {
   GalaxyRoute: typeof GalaxyRoute
   Googleaa03c1436bc6587aDothtmlRoute: typeof Googleaa03c1436bc6587aDothtmlRoute
   InsightsRoute: typeof InsightsRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
+  McpRoute: typeof McpRoute
   PortfolioRoute: typeof PortfolioRoute
   ServicesRoute: typeof ServicesRoute
   VibeCodeRescueRoute: typeof VibeCodeRescueRoute
@@ -452,6 +491,27 @@ declare module '@tanstack/react-router' {
       path: '/insights'
       fullPath: '/insights'
       preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -644,6 +704,9 @@ const rootRouteChildren: RootRouteChildren = {
   GalaxyRoute: GalaxyRoute,
   Googleaa03c1436bc6587aDothtmlRoute: Googleaa03c1436bc6587aDothtmlRoute,
   InsightsRoute: InsightsRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
+  McpRoute: McpRoute,
   PortfolioRoute: PortfolioRoute,
   ServicesRoute: ServicesRoute,
   VibeCodeRescueRoute: VibeCodeRescueRoute,

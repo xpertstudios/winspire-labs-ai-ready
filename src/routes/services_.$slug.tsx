@@ -6,7 +6,12 @@ import { KineticCta } from "@/components/home/KineticCta";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 import { serviceBySlug } from "@/data/services";
 import { absoluteSiteUrl, socialPreviewUrl } from "@/config/site";
-import { breadcrumbStructuredData, serviceStructuredData, structuredDataScript } from "@/lib/seo";
+import {
+  breadcrumbStructuredData,
+  faqStructuredData,
+  serviceStructuredData,
+  structuredDataScript,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/services_/$slug")({
   loader: ({ params }) => {
@@ -47,6 +52,7 @@ export const Route = createFileRoute("/services_/$slug")({
                 ["Services", "/services"],
                 [loaderData.name, path],
               ]),
+              ...(loaderData.faqs.length ? [faqStructuredData(loaderData.faqs)] : []),
             ),
           ]
         : [],

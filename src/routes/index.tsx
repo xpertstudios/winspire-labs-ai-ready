@@ -19,13 +19,8 @@ import { StackPlayground } from "@/components/home/StackPlayground";
 import { KineticCta } from "@/components/home/KineticCta";
 import { ChapterRail } from "@/components/home/ChapterRail";
 import { LabWall } from "@/components/home/LabWall";
-import {
-  absoluteSiteUrl,
-  organizationStructuredData,
-  site,
-  socialPreviewUrl,
-  websiteStructuredData,
-} from "@/config/site";
+import { absoluteSiteUrl, site, socialPreviewUrl, websiteStructuredData } from "@/config/site";
+import { organizationWithServicesStructuredData } from "@/lib/seo";
 
 const title = site.title;
 const description = site.description;
@@ -55,7 +50,10 @@ export const Route = createFileRoute("/")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify([websiteStructuredData, organizationStructuredData]),
+        children: JSON.stringify([
+          websiteStructuredData,
+          organizationWithServicesStructuredData(),
+        ]).replace(/</g, "\\u003c"),
       },
     ],
   }),

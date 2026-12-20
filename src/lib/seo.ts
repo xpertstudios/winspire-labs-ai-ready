@@ -1,5 +1,6 @@
 import { absoluteSiteUrl, organizationStructuredData, site } from "@/config/site";
 import { portfolioProjects } from "@/data/portfolio";
+import { services } from "@/data/services";
 
 /** The studio, as the provider or creator named in a page's structured data. */
 const studio = {
@@ -34,6 +35,39 @@ export function serviceStructuredData(input: { name: string; description: string
     url: absoluteSiteUrl(input.path),
     provider: studio,
     areaServed: "Worldwide",
+  };
+}
+
+/** Questions and answers shown on a page, so search engines and AI assistants can quote them. */
+export function faqStructuredData(faqs: Array<{ q: string; a: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+}
+
+/** The studio with its list of services, for the home page. */
+export function organizationWithServicesStructuredData() {
+  return {
+    ...organizationStructuredData,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${site.name} services`,
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.name,
+          description: service.metaDescription ?? service.intro,
+          url: absoluteSiteUrl(`/services/${service.slug}`),
+        },
+      })),
+    },
   };
 }
 

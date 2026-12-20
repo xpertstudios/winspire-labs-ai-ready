@@ -1,3 +1,5 @@
+> **AI-ready copy of the Winspire Labs website.** Adds `llms.txt`, an MCP server for AI agents and richer structured data. See [docs/AI_READY.md](docs/AI_READY.md).
+
 # Winspire Labs Showcase
 
 Build a premium responsive portfolio website for Winspire Labs, a modern AI and software development studio.
