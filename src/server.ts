@@ -45,6 +45,21 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+/**
+ * A *.workers.dev address that is not redirected (see canonicalHost) is a test copy of the site,
+ * never the site itself: tell search engines not to index it, so it can't compete with the domain.
+ */
+function noIndexOnPreviewHosts(request: Request, response: Response): Response {
+  if (!new URL(request.url).hostname.endsWith(".workers.dev")) return response;
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const redirect = canonicalRedirect(request);
@@ -52,7 +67,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return noIndexOnPreviewHosts(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
