@@ -1,0 +1,51 @@
+# Builds this repo and deploys it as its own Cloudflare Worker, "winspire-labs-ai-ready", at
+# https://winspire-labs-ai-ready.winspirelabs.workers.dev. The live site (the "winspire-labs"
+# Worker, deployed from xpertstudios/winspire-labs) is never touched. The preview tells search
+# engines not to index it (see src/server.ts).
+#
+# Needs one repository secret: CLOUDFLARE_API_TOKEN, made from Cloudflare's
+# "Edit Cloudflare Workers" token template. Without it, the build still runs and the deploy is skipped.
+name: Deploy preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # An account ID identifies the account; it is not a credential.
+      CLOUDFLARE_ACCOUNT_ID: 421048500f5ed2671a3eda1bb617aff6
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      # The lockfile points one Lovable package at Lovable's own package cache. The public npm
+      # registry serves the identical file (the lockfile's integrity hash still checks it).
+      - name: Use the public npm registry for Lovable's package
+        run: sed -i 's#https://europe-west4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache/#https://registry.npmjs.org/#g' bun.lock
+
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run build
+
+      - name: Deploy to Cloudflare
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes wrangler@4 deploy --config .output/server/wrangler.json --name winspire-labs-ai-ready
+
+      - name: Deploy skipped
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::Add the CLOUDFLARE_API_TOKEN repository secret to deploy the preview."

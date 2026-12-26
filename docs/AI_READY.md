@@ -51,6 +51,19 @@ For example, in Claude: Settings → Connectors → Add custom connector. Or fro
 curl -s https://winspirelabs.com/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
+## Preview
+
+Every push to `main` builds this repo with GitHub Actions and deploys it as its own Cloudflare
+Worker, `winspire-labs-ai-ready`, at https://winspire-labs-ai-ready.winspirelabs.workers.dev
+(`.github/workflows/deploy-preview.yml`). The live site is never touched, and the preview tells
+search engines not to index it. The workflow needs the repository secret `CLOUDFLARE_API_TOKEN`
+(Cloudflare's "Edit Cloudflare Workers" token template).
+
+On the preview, the agent server is at
+https://winspire-labs-ai-ready.winspirelabs.workers.dev/mcp. Project requests only send there once
+`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `RESEND_API_KEY` are added to that Worker
+in the Cloudflare dashboard (Settings, then Variables and Secrets).
+
 ## To do (owner)
 
 1. **Add your other profiles** to `profiles` in `src/config/site.ts`: Fiverr, LinkedIn, Upwork,
