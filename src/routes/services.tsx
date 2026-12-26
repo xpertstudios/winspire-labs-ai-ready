@@ -15,6 +15,8 @@ import {
 import { ServiceJourney } from "@/components/services/ServiceJourney";
 import { ServiceLines } from "@/components/services/ServiceLines";
 import { absoluteSiteUrl, socialPreviewUrl } from "@/config/site";
+import { generalServiceFaqs } from "@/data/services";
+import { faqStructuredData, structuredDataScript } from "@/lib/seo";
 
 const title = "Services — Winspire Labs";
 const description =
@@ -38,6 +40,7 @@ export const Route = createFileRoute("/services")({
       { name: "twitter:image", content: socialPreviewUrl },
     ],
     links: [{ rel: "canonical", href: pageUrl }],
+    scripts: [structuredDataScript(faqStructuredData(generalServiceFaqs))],
   }),
   component: ServicesRoute,
 });

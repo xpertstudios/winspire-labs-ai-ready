@@ -8,6 +8,7 @@ import { PreviewVideo } from "./VideoWork";
 const picks = pickWork([
   "summit-solar-commons",
   "pandgroup-website-redesign",
+  "melvane",
   "kiss-agency",
   "xrp-aggregator",
   "fixora",
@@ -78,8 +79,8 @@ export function IndexFloat() {
           </h2>
         </div>
         <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-          Ten projects across sites, apps, AI and games. Scroll the list or point at a name to see
-          the real work beside it.
+          Eleven projects across sites, apps, AI and games. Scroll the list or point at a name to
+          see the real work beside it.
         </p>
 
         <div className="mt-12 flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">

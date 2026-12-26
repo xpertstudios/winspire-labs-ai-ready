@@ -28,6 +28,7 @@ import { portfolioProjects } from "@/data/portfolio";
 import { BrandIcon } from "./BrandIcon";
 import { PortfolioFrame } from "./PortfolioFrame";
 import { FlowSteps, Section, SectionIndex } from "./primitives";
+import { generalServiceFaqs } from "@/data/services";
 
 type ServiceSystem = {
   id: string;
@@ -848,29 +849,6 @@ export function StudioDeliveryModel() {
   );
 }
 
-const serviceFaqs = [
-  {
-    question: "Can the studio improve an existing product?",
-    answer:
-      "Yes. We can audit, stabilize and extend an existing website, application or automation without forcing a complete rebuild when the current foundation is worth keeping.",
-  },
-  {
-    question: "Do you work with Lovable, Base44, Replit and other AI builders?",
-    answer:
-      "Yes. We can continue promising AI-assisted builds, correct architecture and security issues, connect production services and prepare the product for a more dependable release.",
-  },
-  {
-    question: "Can one engagement include design, engineering and automation?",
-    answer:
-      "Yes. The studio model is designed for connected delivery. We shape the team around the system, so interface work, software development and operational automation can move together.",
-  },
-  {
-    question: "How does a project begin?",
-    answer:
-      "We start with the outcome, current materials, constraints and the most important risk. From there we define a focused first phase, the people required and a visible path to delivery.",
-  },
-];
-
 export function ServicesFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -885,7 +863,7 @@ export function ServicesFaq() {
           </p>
         </div>
         <div className="border-t border-border">
-          {serviceFaqs.map((item, index) => {
+          {generalServiceFaqs.map((item, index) => {
             const open = openIndex === index;
             return (
               <article key={item.question} className="border-b border-border">

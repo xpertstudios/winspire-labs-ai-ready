@@ -6,6 +6,8 @@ import { ShaderField } from "@/components/fx/ShaderField";
 import { ImageShowcase } from "@/components/fx/ImageShowcase";
 import { Model3D } from "@/components/fx/Model3D";
 import { fullBleedSamples, sampleComponents } from "@/components/lab/registry";
+import { GuideCard } from "@/components/site/GuideCard";
+import { insights } from "@/data/insights";
 import { labSample } from "@/data/lab";
 import { portfolioProjects } from "@/data/portfolio";
 import { services, type Service } from "@/data/services";
@@ -21,6 +23,7 @@ export function ServiceDetail({ service }: { service: Service }) {
     .map((slug) => portfolioProjects.find((project) => project.slug === slug))
     .filter((project): project is NonNullable<typeof project> => Boolean(project));
   const others = services.filter((item) => item.slug !== service.slug);
+  const guides = insights.filter((insight) => insight.services.includes(service.slug)).slice(0, 3);
   const vars = { "--svc": service.color, "--svc-2": service.partner } as CSSProperties;
   const longestWord = Math.max(...service.name.split(/\s+/).map((word) => word.length));
 
@@ -318,6 +321,31 @@ export function ServiceDetail({ service }: { service: Service }) {
           </div>
         </div>
       </section>
+
+      {guides.length ? (
+        <section aria-labelledby="service-guides" className="border-t border-border bg-background">
+          <div className="container-x py-16 md:py-24">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="mono-label text-primary">From Insights</p>
+                <h2 id="service-guides" className="display-md mt-4">
+                  Read before you start
+                </h2>
+              </div>
+              <a href="/insights#guides" className="btn-base btn-outline">
+                All guides <ArrowUpRight aria-hidden className="size-4" />
+              </a>
+            </div>
+            <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {guides.map((insight) => (
+                <li key={insight.slug}>
+                  <GuideCard insight={insight} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="other-services" className="border-t border-border bg-surface">
         <div className="container-x py-16 md:py-20">

@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "bun run lint && bun run typecheck && bun run build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"

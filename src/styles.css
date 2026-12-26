@@ -888,6 +888,113 @@ html[data-entrances="active"] main [data-reveal][data-visible="true"] {
   z-index: 1;
 }
 
+/* Insights: the guide index cards and the full guide pages. */
+.insight-guide-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 19rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--card);
+  padding: 1.5rem;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.insight-guide-card:hover,
+.insight-guide-card:focus-visible {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-3px);
+}
+
+.insight-body-section + .insight-body-section {
+  margin-top: 3rem;
+}
+
+.insight-body p {
+  margin-top: 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: color-mix(in oklab, var(--foreground) 82%, var(--background));
+}
+
+.insight-body ul {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+  border-left: 2px solid color-mix(in oklab, var(--primary) 35%, transparent);
+  padding-left: 1.25rem;
+}
+
+.insight-body li {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.insight-body-dot {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: 0.6rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.insight-link-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--card);
+  padding: 1.4rem 3.25rem 1.4rem 1.4rem;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.insight-link-card:hover,
+.insight-link-card:focus-visible {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  box-shadow: var(--shadow-lift);
+}
+
+.insight-link-arrow {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--muted-foreground);
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.insight-link-card:hover .insight-link-arrow {
+  color: var(--primary);
+  transform: translate(2px, -2px);
+}
+
+.insight-next {
+  display: block;
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insight-guide-card,
+  .insight-guide-card:hover {
+    transform: none;
+  }
+}
+
 @media (min-width: 640px) {
   .insights-signal {
     grid-template-columns: repeat(4, minmax(0, 1fr));

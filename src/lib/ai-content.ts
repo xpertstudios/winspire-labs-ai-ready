@@ -1,4 +1,5 @@
 import { absoluteSiteUrl, site } from "@/config/site";
+import { insights } from "@/data/insights";
 import { labSamples } from "@/data/lab";
 import { portfolioProjects, studioBuilds } from "@/data/portfolio";
 import { publishedProjectDetails, type PublishedProjectSlug } from "@/data/published-projects";
@@ -7,9 +8,9 @@ import { testimonials } from "@/data/testimonials";
 import { budgets, projectTypes, timelines } from "@/lib/project-request";
 
 /**
- * What the site says, in plain data for AI assistants and agents: /llms.txt, /llms-full.txt and
- * the /mcp tools all read from here. Everything comes from the same data files as the pages, so
- * the machine version can never say something different from the human one.
+ * What the site says, in plain data for AI assistants and agents: /llms-full.txt and the /mcp
+ * tools read from here (/llms.txt has its own route). Everything comes from the same data files as
+ * the pages, so the machine version can never say something different from the human one.
  */
 
 export const agentEndpoints = {
@@ -36,7 +37,7 @@ export function studioInfo() {
       whatsapp_url: site.whatsappUrl,
       project_form: agentEndpoints.contact,
     },
-    profiles: [...site.profiles],
+    profiles: [site.github, ...site.profiles],
     how_to_hire: [
       "Send a project request with the project form on the website, by email or on WhatsApp.",
       "AI agents can send a project request for their user with the submit_project_request tool of the MCP server, once the user has approved the details.",
@@ -155,6 +156,38 @@ export function labSampleSummaries() {
   }));
 }
 
+/** The studio's Insights guides: practical articles with FAQs. */
+export function guideSummaries() {
+  return insights.map((guide) => ({
+    slug: guide.slug,
+    title: guide.title,
+    category: guide.category,
+    summary: guide.description,
+    published: guide.published,
+    ...(guide.updated ? { updated: guide.updated } : {}),
+    url: absoluteSiteUrl(`/insights/${guide.slug}`),
+  }));
+}
+
+export function guideDetail(slug: string) {
+  const guide = insights.find((item) => item.slug === slug);
+  if (!guide) return null;
+  return {
+    ...guideSummaries().find((item) => item.slug === slug)!,
+    overview: guide.summary,
+    takeaways: guide.takeaways,
+    sections: guide.sections.map((section) => ({
+      heading: section.heading,
+      text: section.paragraphs.join("\n\n"),
+      ...(section.points?.length ? { points: section.points } : {}),
+    })),
+    faqs: guide.faqs,
+    related_services: guide.services.map((serviceSlug) =>
+      absoluteSiteUrl(`/services/${serviceSlug}`),
+    ),
+  };
+}
+
 export function reviews() {
   const total = testimonials.reduce((sum, item) => sum + item.rating, 0);
   return {
@@ -174,65 +207,6 @@ export function reviews() {
 
 function line(text: string) {
   return text.replace(/\s+/g, " ").trim();
-}
-
-/** /llms.txt: a short Markdown map of the site, in the format proposed at llmstxt.org. */
-export function llmsTxt() {
-  const info = studioInfo();
-  const { count, average_rating } = reviews();
-  const out: string[] = [
-    `# ${site.name}`,
-    "",
-    `> ${line(site.description)} ${info.location}. ${site.slogan}`,
-    "",
-    line(info.about),
-    "",
-    "Contact and hiring:",
-    "",
-    `- Email: ${site.email}`,
-    `- Phone: ${site.phone}`,
-    `- WhatsApp: ${info.contact.whatsapp}`,
-    `- Project request form: ${agentEndpoints.contact}`,
-    ...(count
-      ? [`- Client reviews: ${count} verified reviews, average ${average_rating} out of 5`]
-      : []),
-    ...info.profiles.map((url) => `- Profile: ${url}`),
-    "",
-    "For AI agents: an MCP server at " +
-      `${agentEndpoints.mcp} (Streamable HTTP, no sign-in) lists services, case studies and reviews, ` +
-      "and can send a project request on a user's behalf once the user approves it. " +
-      `The full text of this site for language models is at ${agentEndpoints.llmsFull}.`,
-    "",
-    "## Services",
-    "",
-    ...serviceSummaries().map(
-      (service) => `- [${service.name}](${service.url}): ${line(service.summary)}`,
-    ),
-    "",
-    "## Case studies",
-    "",
-    ...caseStudies().map(
-      (project) =>
-        `- [${project.title}](${project.url}): ${line(project.summary)} (${project.category}, ${project.year})`,
-    ),
-    "",
-    "## Studio products",
-    "",
-    ...studioProducts().map(
-      (product) =>
-        `- [${product.title}](${product.live_url ?? absoluteSiteUrl("/portfolio")}): ${line(product.summary)}`,
-    ),
-    "",
-    "## Optional",
-    "",
-    `- [The Lab](${absoluteSiteUrl("/lab")}): ${labSamples.length} playable samples, one for every service`,
-    `- [Vibe Code Rescue](${absoluteSiteUrl("/vibe-code-rescue")}): fixing and finishing apps built with AI tools`,
-    `- [Insights](${absoluteSiteUrl("/insights")}): articles from the studio`,
-    `- [Full text for language models](${agentEndpoints.llmsFull})`,
-    `- [Sitemap](${agentEndpoints.sitemap})`,
-    "",
-  ];
-  return out.join("\n");
 }
 
 /** /llms-full.txt: everything an assistant needs to answer questions about the studio. */
@@ -332,6 +306,38 @@ export function llmsFullTxt() {
     ),
     "",
   );
+
+  out.push(
+    "## Guides",
+    "",
+    "Practical guides from the studio, each with common questions answered.",
+    "",
+  );
+  for (const summary of guideSummaries()) {
+    const guide = guideDetail(summary.slug);
+    if (!guide) continue;
+    out.push(
+      `### ${guide.title}`,
+      "",
+      `${guide.category} · ${guide.url}`,
+      "",
+      line(guide.overview),
+      "",
+    );
+    if (guide.takeaways.length)
+      out.push("Key points:", ...guide.takeaways.map((item) => `- ${line(item)}`), "");
+    for (const section of guide.sections) {
+      out.push(`#### ${section.heading}`, "", section.text, "");
+      if (section.points) out.push(...section.points.map((point) => `- ${line(point)}`), "");
+    }
+    if (guide.faqs.length) {
+      out.push(
+        "Questions:",
+        ...guide.faqs.map((faq) => `- Q: ${faq.question}\n  A: ${line(faq.answer)}`),
+        "",
+      );
+    }
+  }
 
   if (reviewData.count) {
     out.push(

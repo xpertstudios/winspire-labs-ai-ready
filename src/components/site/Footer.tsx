@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { brand } from "./brand";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { BrandIcon } from "./BrandIcon";
 import { BrandLockup } from "./BrandLockup";
 import { services } from "@/data/services";
 
@@ -117,6 +118,16 @@ export function Footer() {
                     className="text-ink-foreground transition-colors hover:text-chrome"
                   >
                     {brand.whatsapp}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={brand.github}
+                    target="_blank"
+                    rel="noreferrer me"
+                    className="inline-flex items-center gap-2 text-ink-foreground transition-colors hover:text-chrome"
+                  >
+                    <BrandIcon name="GitHub" mono className="size-4" /> GitHub
                   </a>
                 </li>
                 <li className="mono-label text-ink-muted">REMOTE / GLOBAL</li>

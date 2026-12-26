@@ -21,6 +21,7 @@ import { ChapterRail } from "@/components/home/ChapterRail";
 import { LabWall } from "@/components/home/LabWall";
 import { absoluteSiteUrl, site, socialPreviewUrl, websiteStructuredData } from "@/config/site";
 import { organizationWithServicesStructuredData } from "@/lib/seo";
+import { FieldNotes } from "@/components/home/FieldNotes";
 
 const title = site.title;
 const description = site.description;
@@ -75,6 +76,7 @@ function Index() {
         <WorkReel />
         <ProcessTimeline />
         <Testimonials />
+        <FieldNotes />
         <StackPlayground />
         <About />
         <KineticCta />

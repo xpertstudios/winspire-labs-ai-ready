@@ -5,6 +5,8 @@ import {
   agentEndpoints,
   caseStudies,
   caseStudyDetail,
+  guideDetail,
+  guideSummaries,
   labSampleSummaries,
   reviews,
   serviceDetail,
@@ -38,7 +40,7 @@ const MAX_AGENT_DESCRIPTION = 5000 - AGENT_REQUEST_LABEL.length - 2;
 
 const SERVER_INSTRUCTIONS = [
   `${site.name} is a remote software, AI and automation studio: ${site.description}`,
-  "Use list_services and get_service to say what the studio does, list_case_studies and get_case_study for examples of its work, and get_reviews for client feedback.",
+  "Use list_services and get_service to say what the studio does, list_case_studies and get_case_study for examples of its work, list_guides and get_guide for its practical advice, and get_reviews for client feedback.",
   "submit_project_request sends a real enquiry to the studio. Call it only after showing the user exactly what will be sent, and after the user has agreed.",
 ].join(" ");
 
@@ -77,6 +79,7 @@ const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: fa
 const serviceSlugs = serviceSummaries().map((service) => service.slug);
 const caseStudySlugs = caseStudies().map((project) => project.slug);
 const categories = [...new Set(caseStudies().map((project) => project.category))];
+const guideSlugs = guideSummaries().map((guide) => guide.slug);
 
 const slugArgs = z.object({ slug: z.string() });
 const caseStudyArgs = z.object({ category: z.string().optional() });
@@ -168,6 +171,36 @@ const tools: Tool[] = [
       return detail
         ? ok(detail)
         : toolError(`Unknown case study. Use one of: ${caseStudySlugs.join(", ")}.`);
+    },
+  },
+  {
+    name: "list_guides",
+    title: "List guides",
+    description:
+      "The studio's practical guides (taking AI-built prototypes to production, AI agents, automation, delivery, games), with a summary and link.",
+    inputSchema: noArguments,
+    annotations: readOnly,
+    run: () => ok({ guides: guideSummaries() }),
+  },
+  {
+    name: "get_guide",
+    title: "Guide in full",
+    description: "One guide's full text: overview, key points, sections and FAQs.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { type: "string", enum: guideSlugs, description: "The guide, from list_guides." },
+      },
+      required: ["slug"],
+      additionalProperties: false,
+    },
+    annotations: readOnly,
+    run: (args) => {
+      const parsed = slugArgs.safeParse(args);
+      const detail = parsed.success ? guideDetail(parsed.data.slug) : null;
+      return detail
+        ? ok(detail)
+        : toolError(`Unknown guide. Use one of: ${guideSlugs.join(", ")}.`);
     },
   },
   {

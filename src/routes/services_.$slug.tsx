@@ -52,7 +52,7 @@ export const Route = createFileRoute("/services_/$slug")({
                 ["Services", "/services"],
                 [loaderData.name, path],
               ]),
-              ...(loaderData.faqs.length ? [faqStructuredData(loaderData.faqs)] : []),
+              faqStructuredData(loaderData.faqs.map(({ q, a }) => ({ question: q, answer: a }))),
             ),
           ]
         : [],

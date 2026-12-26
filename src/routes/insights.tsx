@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Footer } from "@/components/site/Footer";
 import {
   InsightsCta,
+  InsightsGuides,
   InsightsHero,
   InsightsLenses,
   InsightsLibrary,
@@ -12,7 +13,7 @@ import { absoluteSiteUrl, socialPreviewUrl } from "@/config/site";
 
 const title = "Insights — Winspire Labs";
 const description =
-  "Practical Winspire Labs field notes on product strategy, AI systems, automation and production delivery.";
+  "Practical guides from Winspire Labs on AI-built apps, AI agents and receptionists, automation and CRMs, web and mobile apps, production readiness and Roblox games.";
 const pageUrl = absoluteSiteUrl("/insights");
 
 export const Route = createFileRoute("/insights")({
@@ -43,6 +44,7 @@ function InsightsRoute() {
       <main>
         <InsightsHero />
         <InsightsLibrary />
+        <InsightsGuides />
         <InsightsLenses />
         <InsightsCta />
       </main>

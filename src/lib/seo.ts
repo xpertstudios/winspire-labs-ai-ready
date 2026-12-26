@@ -38,16 +38,45 @@ export function serviceStructuredData(input: { name: string; description: string
   };
 }
 
-/** Questions and answers shown on a page, so search engines and AI assistants can quote them. */
-export function faqStructuredData(faqs: Array<{ q: string; a: string }>) {
+/**
+ * A page's questions and answers, as FAQPage structured data. Pass only the questions shown on that
+ * same page: search engines ignore (and can penalise) FAQ markup that does not match visible text.
+ */
+export function faqStructuredData(faqs: Array<{ question: string; answer: string }>) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
+    mainEntity: faqs.map(({ question, answer }) => ({
       "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
     })),
+  };
+}
+
+/** A guide or article the studio wrote, for its page under /insights. */
+export function articleStructuredData(input: {
+  title: string;
+  description: string;
+  path: string;
+  section: string;
+  published: string;
+  updated?: string | undefined;
+  image: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.title,
+    description: input.description,
+    url: absoluteSiteUrl(input.path),
+    mainEntityOfPage: absoluteSiteUrl(input.path),
+    image: input.image,
+    articleSection: input.section,
+    datePublished: input.published,
+    dateModified: input.updated ?? input.published,
+    author: studio,
+    publisher: studio,
   };
 }
 

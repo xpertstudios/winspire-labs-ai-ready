@@ -9,6 +9,7 @@ const picks = pickWork([
   "summit-solar-commons",
   "pandgroup-website-redesign",
   "kiss-agency",
+  "melvane",
   "ai-quote-builder",
   "ai-video-automation",
   "lead-desk",

@@ -8,6 +8,7 @@ const chapters = [
   { id: "work", label: "Work" },
   { id: "process", label: "Process" },
   { id: "reviews", label: "Feedback" },
+  { id: "guides", label: "Guides" },
   { id: "stack", label: "Toolbox" },
   { id: "about", label: "Studio" },
   { id: "contact", label: "Contact" },

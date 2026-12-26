@@ -80,6 +80,7 @@ const previewSlugs = new Set([
   "glitchbreak-arena",
   "ai-quote-builder",
   "lead-desk",
+  "melvane",
 ]);
 
 const fallbackImages: Record<string, string> = {

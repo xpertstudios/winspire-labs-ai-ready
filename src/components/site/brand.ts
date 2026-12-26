@@ -22,4 +22,5 @@ export const brand = {
   whatsapp: site.whatsapp,
   whatsappHref: site.whatsappHref,
   whatsappUrl: site.whatsappUrl,
+  github: site.github,
 };

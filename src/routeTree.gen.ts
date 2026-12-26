@@ -20,6 +20,7 @@ import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as VibeCodeRescueRouteImport } from './routes/vibe-code-rescue'
 import { Route as ApiProjectRequestRouteImport } from './routes/api.project-request'
+import { Route as InsightsSlugRouteImport } from './routes/insights_.$slug'
 import { Route as LabIndexRouteImport } from './routes/lab.index'
 import { Route as LabSlugRouteImport } from './routes/lab.$slug'
 import { Route as PortfolioSectionsRouteImport } from './routes/portfolio_.sections'
@@ -97,6 +98,11 @@ const VibeCodeRescueRoute = VibeCodeRescueRouteImport.update({
 const ApiProjectRequestRoute = ApiProjectRequestRouteImport.update({
   id: '/api/project-request',
   path: '/api/project-request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/insights_/$slug',
+  path: '/insights/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabIndexRoute = LabIndexRouteImport.update({
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/vibe-code-rescue': typeof VibeCodeRescueRoute
   '/api/project-request': typeof ApiProjectRequestRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/lab/$slug': typeof LabSlugRoute
   '/portfolio/sections': typeof PortfolioSectionsRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -260,6 +267,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/vibe-code-rescue': typeof VibeCodeRescueRoute
   '/api/project-request': typeof ApiProjectRequestRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/lab/$slug': typeof LabSlugRoute
   '/portfolio/sections': typeof PortfolioSectionsRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -296,6 +304,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/vibe-code-rescue': typeof VibeCodeRescueRoute
   '/api/project-request': typeof ApiProjectRequestRoute
+  '/insights_/$slug': typeof InsightsSlugRoute
   '/lab/$slug': typeof LabSlugRoute
   '/portfolio_/sections': typeof PortfolioSectionsRoute
   '/services_/$slug': typeof ServicesSlugRoute
@@ -333,6 +342,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/vibe-code-rescue'
     | '/api/project-request'
+    | '/insights/$slug'
     | '/lab/$slug'
     | '/portfolio/sections'
     | '/services/$slug'
@@ -368,6 +378,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/vibe-code-rescue'
     | '/api/project-request'
+    | '/insights/$slug'
     | '/lab/$slug'
     | '/portfolio/sections'
     | '/services/$slug'
@@ -403,6 +414,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/vibe-code-rescue'
     | '/api/project-request'
+    | '/insights_/$slug'
     | '/lab/$slug'
     | '/portfolio_/sections'
     | '/services_/$slug'
@@ -439,6 +451,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   VibeCodeRescueRoute: typeof VibeCodeRescueRoute
   ApiProjectRequestRoute: typeof ApiProjectRequestRoute
+  InsightsSlugRoute: typeof InsightsSlugRoute
   LabSlugRoute: typeof LabSlugRoute
   PortfolioSectionsRoute: typeof PortfolioSectionsRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
@@ -540,6 +553,13 @@ declare module '@tanstack/react-router' {
       path: '/api/project-request'
       fullPath: '/api/project-request'
       preLoaderRoute: typeof ApiProjectRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights_/$slug': {
+      id: '/insights_/$slug'
+      path: '/insights/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab/': {
@@ -711,6 +731,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   VibeCodeRescueRoute: VibeCodeRescueRoute,
   ApiProjectRequestRoute: ApiProjectRequestRoute,
+  InsightsSlugRoute: InsightsSlugRoute,
   LabSlugRoute: LabSlugRoute,
   PortfolioSectionsRoute: PortfolioSectionsRoute,
   ServicesSlugRoute: ServicesSlugRoute,

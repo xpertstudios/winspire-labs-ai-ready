@@ -4,91 +4,10 @@ import { labShots } from "@/lib/serviceShots";
 import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, Cpu, Layers3, Radar, Workflow } from "lucide-react";
 import { Section, SectionIndex } from "./primitives";
+import { insightCategories, insights } from "@/data/insights";
+import { GuideCard } from "./GuideCard";
 
-type Insight = {
-  index: string;
-  category: "Product" | "AI" | "Automation" | "Delivery";
-  title: string;
-  summary: string;
-  takeaways: string[];
-};
-
-const insights: Insight[] = [
-  {
-    index: "01",
-    category: "Delivery",
-    title: "From AI-assisted prototype to dependable product",
-    summary:
-      "A prototype proves an idea. Production work proves that the idea can survive real users, permissions, failures and change.",
-    takeaways: [
-      "Audit the current architecture before adding features",
-      "Treat authentication and data access as product design",
-      "Make deployment, logging and recovery part of the build",
-    ],
-  },
-  {
-    index: "02",
-    category: "Automation",
-    title: "Good automation makes failure visible",
-    summary:
-      "The best workflow is not the one with the most nodes. It is the one the team can observe, understand and recover when an outside service changes.",
-    takeaways: [
-      "Define owners and handoff points",
-      "Design retries and human review before launch",
-      "Record useful context when a step fails",
-    ],
-  },
-  {
-    index: "03",
-    category: "AI",
-    title: "Designing a useful AI receptionist handoff",
-    summary:
-      "Voice and messaging systems become credible when they know what they can resolve, what they should collect and when a person needs to step in.",
-    takeaways: [
-      "Start with a narrow set of customer intentions",
-      "Keep escalation paths explicit",
-      "Test the uncomfortable edge cases, not only the demo path",
-    ],
-  },
-  {
-    index: "04",
-    category: "Product",
-    title: "Choose a web app or mobile app from the journey",
-    summary:
-      "Platform decisions should follow usage, distribution and device needs—not the format that happens to feel more impressive.",
-    takeaways: [
-      "Map where and how the product is used",
-      "Separate device requirements from visual preference",
-      "Plan the release and maintenance path early",
-    ],
-  },
-  {
-    index: "05",
-    category: "Product",
-    title: "A clearer brief reduces expensive rework",
-    summary:
-      "A focused brief aligns the team around the user, the business outcome and the riskiest assumption before screens and code multiply.",
-    takeaways: [
-      "Name the primary user and decision",
-      "Define what the first release must prove",
-      "Separate required flows from attractive extras",
-    ],
-  },
-  {
-    index: "06",
-    category: "Delivery",
-    title: "Production readiness is a system, not a checklist",
-    summary:
-      "Testing, monitoring, security and handover work best when they are designed into delivery rather than added during the final afternoon.",
-    takeaways: [
-      "Verify the full user path, not only the interface",
-      "Document ownership and operational decisions",
-      "Launch with a clear rollback and support path",
-    ],
-  },
-];
-
-const categories = ["All", "Product", "AI", "Automation", "Delivery"] as const;
+const categories = ["All", ...insightCategories] as const;
 
 export function InsightsHero() {
   return (
@@ -183,9 +102,9 @@ export function InsightsLibrary() {
         <div className="divide-y divide-border border-y border-border">
           {filtered.map((item) => (
             <button
-              key={item.index}
+              key={item.slug}
               type="button"
-              aria-pressed={selected.index === item.index}
+              aria-pressed={selected.slug === item.slug}
               onClick={() => setSelected(item)}
               className="insight-note-link group grid min-h-24 w-full grid-cols-[2rem_1fr_auto] items-center gap-3 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
@@ -204,7 +123,7 @@ export function InsightsLibrary() {
           ))}
         </div>
 
-        <article key={selected.index} className="insight-active-panel" aria-live="polite">
+        <article key={selected.slug} className="insight-active-panel" aria-live="polite">
           <div>
             <p className="mono-label text-chrome">
               NOTE / {selected.index} / {selected.category}
@@ -224,9 +143,37 @@ export function InsightsLibrary() {
                 </li>
               ))}
             </ul>
+            <a href={`/insights/${selected.slug}`} className="btn-base btn-ink mt-8">
+              Read the full guide <ArrowUpRight aria-hidden className="size-4" />
+            </a>
           </div>
         </article>
       </div>
+    </Section>
+  );
+}
+
+export function InsightsGuides() {
+  return (
+    <Section id="guides" tone="surface">
+      <SectionIndex index="02" label="THE FULL GUIDES" />
+      <div
+        data-reveal
+        className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.55fr)] lg:items-end md:mt-14"
+      >
+        <h2 className="display-lg text-balance">Every note, written out in full.</h2>
+        <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+          Practical guides with the questions clients ask us most, and links to the work that shows
+          them in practice.
+        </p>
+      </div>
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
+        {insights.map((insight) => (
+          <li key={insight.slug}>
+            <GuideCard insight={insight} />
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
@@ -256,8 +203,8 @@ const lenses = [
 
 export function InsightsLenses() {
   return (
-    <Section tone="surface">
-      <SectionIndex index="02" label="HOW THE STUDIO LOOKS AT A SYSTEM" />
+    <Section>
+      <SectionIndex index="03" label="HOW THE STUDIO LOOKS AT A SYSTEM" />
       <div data-reveal className="mt-10 max-w-4xl md:mt-14">
         <h2 className="display-lg text-balance">Four lenses. One connected view.</h2>
       </div>

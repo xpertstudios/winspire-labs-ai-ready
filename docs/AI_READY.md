@@ -6,19 +6,23 @@ read and act on.
 
 ## What was added
 
-| Address                      | What it is                                                                                                       | File                                   |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `/llms.txt`                  | Short Markdown map of the studio: services, case studies, contact, how agents can hire you                       | `src/routes/llms[.]txt.ts`             |
-| `/llms-full.txt`             | Full text for language models: every service with deliverables and FAQs, every case study, Lab sample and review | `src/routes/llms-full[.]txt.ts`        |
-| `/mcp`                       | MCP server (Streamable HTTP, no sign-in) that AI agents connect to                                               | `src/routes/mcp.ts`                    |
-| Homepage structured data     | Organization now has a logo, slogan, the list of services, and `sameAs` profile links once you add them          | `src/lib/seo.ts`, `src/config/site.ts` |
-| Service page structured data | Each service page now marks up its FAQs (`FAQPage`)                                                              | `src/routes/services_.$slug.tsx`       |
-| `robots.txt`                 | Names the AI search crawlers (ChatGPT, Perplexity, Claude) as allowed and points agents to `/llms.txt`           | `public/robots.txt`                    |
-| Footer link                  | "For AI agents" links to `/llms.txt`, so crawlers find it                                                        | `src/components/site/Footer.tsx`       |
+This repo follows the main site (`xpertstudios/winspire-labs`); the last sync is noted in the git
+log. The main site already has `/llms.txt`, FAQ markup on service pages and its GitHub profile as
+`sameAs`. This repo adds the pieces below on top.
 
-All of it is generated from the same data files as the pages (`src/data/*`), in
-`src/lib/ai-content.ts`. Edit a service or case study once and the human page, `llms.txt`,
-`llms-full.txt` and the MCP tools all update together.
+| Address                  | What it is                                                                                                              | File                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `/mcp`                   | MCP server (Streamable HTTP, no sign-in) that AI agents connect to                                                      | `src/routes/mcp.ts`                    |
+| `/llms-full.txt`         | Full text for language models: every service with deliverables and FAQs, every case study, Lab sample, guide and review | `src/routes/llms-full[.]txt.ts`        |
+| `/llms.txt`              | The main site's file, plus a "For AI agents" section pointing to `/mcp` and `/llms-full.txt`                            | `src/routes/llms[.]txt.ts`             |
+| Homepage structured data | Organization now has a logo, slogan and the list of services; `sameAs` takes any profiles you add                       | `src/lib/seo.ts`, `src/config/site.ts` |
+| `robots.txt`             | Names the AI search crawlers (ChatGPT, Perplexity, Claude) as allowed and points agents to `/llms.txt`                  | `public/robots.txt`                    |
+| Footer link              | "For AI agents" links to `/llms.txt`, so crawlers find it                                                               | `src/components/site/Footer.tsx`       |
+| Preview guard            | Any `*.workers.dev` copy answers with `X-Robots-Tag: noindex`, so a test deploy can't compete with the domain           | `src/server.ts`                        |
+
+`/llms-full.txt` and the MCP tools are generated from the same data files as the pages
+(`src/data/*`), in `src/lib/ai-content.ts`. Edit a service, case study or guide once and the human
+page and the machine versions update together.
 
 ## The MCP tools
 
@@ -27,6 +31,7 @@ All of it is generated from the same data files as the pages (`src/data/*`), in
 | `get_studio_info`                          | Who the studio is, contact details, how to hire, form options            |
 | `list_services`, `get_service`             | Services, with deliverables, outcomes, stack, FAQs, related work         |
 | `list_case_studies`, `get_case_study`      | Client work (filter by category) and full case-study text                |
+| `list_guides`, `get_guide`                 | The Insights guides, in full with their FAQs                             |
 | `list_lab_samples`, `list_studio_products` | Playable samples and the studio's own products                           |
 | `get_reviews`                              | Verified client reviews and the average rating                           |
 | `submit_project_request`                   | Sends a real enquiry for the user. Refuses unless `user_confirmed: true` |
@@ -48,13 +53,14 @@ curl -s https://winspirelabs.com/mcp -H 'content-type: application/json' -H 'acc
 
 ## To do (owner)
 
-1. **Add your profiles** to `profiles` in `src/config/site.ts`: Fiverr, LinkedIn, GitHub, Upwork,
-   Clutch, X. They become `sameAs`, which tells search engines and AI that they are the same
-   business as this site.
+1. **Add your other profiles** to `profiles` in `src/config/site.ts`: Fiverr, LinkedIn, Upwork,
+   Clutch, X (GitHub is already there). They become `sameAs`, which tells search engines and AI
+   that they are the same business as this site.
 2. **Add "starting from" prices** to the services. AI assistants answer "how much does X cost"
    questions, and the site currently has no prices.
-3. **Bing Webmaster Tools**: submit `https://winspirelabs.com/sitemap.xml`. ChatGPT search relies
-   on Bing's index. Google Search Console is already set up.
+3. **Bing Webmaster Tools**: submit `https://winspirelabs.com/sitemap.xml` (and run
+   `bun run indexnow` after changes go live). ChatGPT search relies on Bing's index. Google Search
+   Console is already set up.
 4. **Cloudflare**: in the dashboard, check that "Block AI bots" / AI Crawl Control is not blocking
    OAI-SearchBot, PerplexityBot or Claude-SearchBot.
 5. **Profiles and reviews elsewhere**: Google Business Profile (as a service-area business), Clutch,

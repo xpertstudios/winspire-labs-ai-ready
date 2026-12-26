@@ -538,6 +538,19 @@ export const studioBuilds: PortfolioProject[] = [
     liveUrl: "https://lead-desk-e713fbcf.base44.app",
     liveLabel: "Open the app",
   },
+  {
+    slug: "melvane",
+    category: "Web & SaaS",
+    title: "Melvane — Scroll-Driven 3D Website",
+    description:
+      "A concept website for a fictional raw-honey brand, told in one long scroll. A single cloud of particles reshapes into a helix, a honeybee and a honey dipper as you go, and ends as a solid, lit jar of honey. Built with Three.js and GSAP, with lighter versions for phones and a still version for visitors who prefer reduced motion. The brand, its products and its figures are invented.",
+    tags: ["Three.js", "GSAP", "TypeScript"],
+    device: "browser",
+    year: "2026",
+    status: "Studio build · Concept website",
+    liveUrl: "https://scroll-worlds.vercel.app",
+    liveLabel: "Open the site",
+  },
   ...(import.meta.env.DEV || __STAGING_BUILD__
     ? [
         {

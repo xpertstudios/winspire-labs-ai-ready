@@ -514,3 +514,27 @@ export const services: Service[] = [
 export function serviceBySlug(slug: string) {
   return services.find((service) => service.slug === slug);
 }
+
+/** Studio-wide questions, shown on the Services overview page and in its FAQ structured data. */
+export const generalServiceFaqs: { question: string; answer: string }[] = [
+  {
+    question: "Can the studio improve an existing product?",
+    answer:
+      "Yes. We can audit, stabilize and extend an existing website, application or automation without forcing a complete rebuild when the current foundation is worth keeping.",
+  },
+  {
+    question: "Do you work with Lovable, Base44, Replit and other AI builders?",
+    answer:
+      "Yes. We can continue promising AI-assisted builds, correct architecture and security issues, connect production services and prepare the product for a more dependable release.",
+  },
+  {
+    question: "Can one engagement include design, engineering and automation?",
+    answer:
+      "Yes. The studio model is designed for connected delivery. We shape the team around the system, so interface work, software development and operational automation can move together.",
+  },
+  {
+    question: "How does a project begin?",
+    answer:
+      "We start with the outcome, current materials, constraints and the most important risk. From there we define a focused first phase, the people required and a visible path to delivery.",
+  },
+];
